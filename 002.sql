@@ -1,0 +1,15 @@
+CREATE INDEX IF NOT EXISTS lessons_course ON lessons(course);
+CREATE INDEX IF NOT EXISTS lessons_video ON lessons(video);
+CREATE INDEX IF NOT EXISTS notes_lesson ON notes(lesson);
+CREATE INDEX IF NOT EXISTS attempts_lesson ON attempts(lesson);
+CREATE INDEX IF NOT EXISTS stages_roadmap ON stages(roadmap);
+CREATE INDEX IF NOT EXISTS sessions_by_day ON activity(lesson,json_extract(data,'$.date'));
+CREATE VIEW IF NOT EXISTS playlists AS SELECT id,course,json_extract(data,'$.urls') sources,json_extract(data,'$.ids') video_ids FROM jobs;
+CREATE VIEW IF NOT EXISTS transcripts AS SELECT id lesson,video,json_extract(data,'$.segments') segments FROM lessons;
+CREATE VIEW IF NOT EXISTS learning_progress AS SELECT id lesson,course,json_extract(data,'$.seen') last_seen,json_extract(data,'$.position') position,json_extract(data,'$.done') done,json_extract(data,'$.level') mastery FROM lessons;
+CREATE VIEW IF NOT EXISTS bookmarks AS SELECT * FROM notes WHERE json_extract(data,'$.bookmark')=1;
+CREATE VIEW IF NOT EXISTS questions AS SELECT l.id lesson,q.key ordinal,q.value question FROM lessons l,json_each(l.data,'$.questions') q;
+CREATE VIEW IF NOT EXISTS quizzes AS SELECT json_extract(data,'$.attempt') quiz_id,count(*) answered,sum(json_extract(data,'$.correct')) correct,max(json_extract(data,'$.placement')) diagnostic FROM attempts GROUP BY quiz_id;
+CREATE VIEW IF NOT EXISTS placement_tests AS SELECT * FROM quizzes WHERE diagnostic=1;
+CREATE VIEW IF NOT EXISTS flashcards AS SELECT c.id conversation,c.lesson,f.key ordinal,f.value card FROM chats c,json_each(c.data,'$.cards') f;
+PRAGMA user_version=2;

@@ -1,0 +1,50 @@
+{
+  "video": "ZuR0yvsMIkc",
+  "chapters": [
+    {
+      "at": 0,
+      "name": "Skit"
+    },
+    {
+      "at": 65,
+      "name": "Intro"
+    },
+    {
+      "at": 151,
+      "name": "Getting Started"
+    },
+    {
+      "at": 1372,
+      "name": "File System and Navigation"
+    },
+    {
+      "at": 3906,
+      "name": "Users & Permissions"
+    },
+    {
+      "at": 7024,
+      "name": "Package Management"
+    },
+    {
+      "at": 7986,
+      "name": "Process & Job Control"
+    },
+    {
+      "at": 10331,
+      "name": "Deploying Full Stack App on Linux"
+    },
+    {
+      "at": 13793,
+      "name": "Bonus [PM2 and CI/CD]"
+    },
+    {
+      "at": 16060,
+      "name": "What’s Next"
+    },
+    {
+      "at": 16465,
+      "name": "Outro"
+    }
+  ],
+  "duration": 16486
+}
