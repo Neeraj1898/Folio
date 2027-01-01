@@ -73,4 +73,4 @@ npm ci
 .venv/bin/python check_inference.py
 ```
 
-The embed check needs internet access and uses the YouTube developer player demo with a local timestamp fixture. The inference check requires qwen2.5:0.5b running through Ollama. The playlist recovery test simulates metadata and caption services. It verifies resume behavior independently of upstream access. Live caption availability, 30-hour throughput, exhaustive device coverage and a production security review remain unverified. The app reads the library into browser memory. Very large libraries can slow loading. Keep it loopback-only..
+The embed check needs internet access and uses the YouTube developer player demo with a local timestamp fixture. The inference check requires qwen2.5:0.5b running through Ollama. The playlist recovery test simulates metadata and caption services. It verifies resume behavior independently of upstream access. Live caption availability, 30-hour throughput, exhaustive device coverage and a production security review remain unverified. The app reads the library into browser memory. Very large libraries can slow loading. Keep it loopback-only...
